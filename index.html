@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>東広島CC 南コース 事前戦略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1310; --surface:#131E18; --surface2:#1A2921; --line:#24382D;
+  --text:#E6EFE8; --muted:#8FA697; --green:#57D993; --green-dim:#2E7A54;
+  --sand:#D9C08F; --flag:#E8604C; --blue:#6FA8E8;
+  --num:'Oswald',sans-serif; --body:'Zen Kaku Gothic New',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.65}
+body{padding-bottom:110px}
+
+header{padding:20px 18px 8px}
+.eyebrow{font-family:var(--num);font-size:11px;letter-spacing:.25em;color:var(--green);text-transform:uppercase}
+h1{font-size:20px;font-weight:700;margin-top:2px}
+.sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+.course-tabs{display:flex;gap:8px;padding:10px 18px 4px}
+.course-tab{flex:1;padding:10px 0;text-align:center;border-radius:11px;background:var(--surface);
+  border:1px solid var(--line);color:var(--muted);font-family:var(--num);font-size:15px;letter-spacing:.08em;cursor:pointer}
+.course-tab.active{background:var(--green-dim);border-color:var(--green);color:#fff}
+.course-tab small{display:block;font-size:9px;font-family:var(--body);opacity:.85}
+
+.brief{margin:8px 18px 6px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+.brief b{color:var(--sand)}
+
+.drv{margin:8px 18px;display:flex;align-items:center;gap:10px;background:var(--surface);
+  border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.drv label{font-size:12px;color:var(--muted);flex:1}
+.drv input{width:78px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;
+  padding:7px 10px;color:var(--text);font-family:var(--num);font-size:16px;text-align:center}
+.drv input:focus{outline:none;border-color:var(--green)}
+.drv span{font-size:12px;color:var(--muted)}
+
+.holes{padding:6px 14px;display:flex;flex-direction:column;gap:12px}
+.hole-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.hole-top{display:flex;align-items:center;gap:14px}
+.hole-no{font-family:var(--num);font-size:34px;font-weight:600;color:var(--green);width:48px;text-align:center;line-height:1;flex-shrink:0}
+.hole-no small{display:block;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
+.hole-mid{flex:1}
+.par-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.par-badge{font-family:var(--num);font-size:13px;letter-spacing:.1em;background:var(--surface2);
+  border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.yards{font-family:var(--num);font-size:16px;color:#fff;letter-spacing:.05em}
+.tee-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#fff;border:1px solid var(--muted)}
+.hdcp{font-family:var(--num);font-size:11px;color:var(--muted);letter-spacing:.08em;
+  border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.hdcp.hard{color:var(--flag);border-color:#5A3730}
+.remain{font-size:12px;color:var(--sand);margin-top:2px;font-family:var(--num);letter-spacing:.04em}
+
+.advice{margin-top:10px;padding:10px 12px;background:var(--surface2);border-radius:10px;font-size:13px}
+.advice .a-title{font-size:11px;letter-spacing:.15em;color:var(--green);margin-bottom:3px;font-family:var(--num)}
+.advice .fl{color:var(--flag)}
+
+.target-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.target-label{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.tchip{padding:5px 12px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);
+  color:var(--muted);font-family:var(--num);font-size:13px;cursor:pointer}
+.tchip.sel{background:var(--green-dim);border-color:var(--green);color:#fff}
+
+.memo{width:100%;margin-top:10px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;color:var(--text);font-family:var(--body);font-size:13px;
+  min-height:44px;resize:vertical}
+.memo:focus{outline:none;border-color:var(--green)}
+.memo::placeholder{color:#5C7263}
+
+.score-btns{display:flex;gap:6px;margin-top:10px}
+.sbtn{flex:1;padding:9px 0;text-align:center;border-radius:9px;background:var(--surface2);
+  border:1px solid var(--line);color:var(--muted);font-family:var(--num);font-size:14px;cursor:pointer}
+.sbtn.sel{background:var(--green-dim);border-color:var(--green);color:#fff}
+.sbtn.sel.birdie{background:#1E4E7A;border-color:var(--blue)}
+.sbtn.sel.over2{background:#6E3128;border-color:var(--flag)}
+.hole-score{font-family:var(--num);font-size:22px;color:var(--sand);width:40px;text-align:center;flex-shrink:0}
+.vs-target{font-size:11px;color:var(--muted);margin-top:6px}
+.day-memo-view{margin-top:8px;font-size:12px;color:var(--muted);border-left:2px solid var(--green-dim);padding-left:8px}
+
+.totalbar{position:fixed;bottom:52px;left:0;right:0;background:var(--surface2);
+  border-top:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;z-index:9}
+.rt-label{font-size:10px;letter-spacing:.15em;color:var(--muted)}
+.rt-score{font-family:var(--num);font-size:24px;line-height:1.1}
+.rt-score span{font-size:13px;color:var(--muted);margin-left:6px}
+.btn-reset{background:transparent;border:1px solid var(--line);color:var(--muted);
+  border-radius:10px;padding:7px 13px;font-family:var(--body);font-size:12px;cursor:pointer}
+
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);
+  border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:11px 0 9px;text-align:center;color:var(--muted);font-size:12px;cursor:pointer;border:none;background:none;font-family:var(--body)}
+.nav-btn.active{color:var(--green);font-weight:700}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow" id="headEyebrow">South Out ・ Par 36 ・ White 3017Y</div>
+  <h1>東広島CC 南コース 事前戦略</h1>
+  <div class="sub" id="subLine"></div>
+</header>
+
+<div class="course-tabs">
+  <button class="course-tab active" data-c="sOut">南OUT<small>W 3017Y</small></button>
+  <button class="course-tab" data-c="sIn">南IN<small>W 3102Y</small></button>
+</div>
+
+<div id="viewPlan">
+  <div class="brief" id="briefBox"></div>
+  <div class="drv">
+    <label>ドライバーの平均飛距離（残り距離の計算に使うよ）</label>
+    <input type="number" inputmode="numeric" id="drvInput" placeholder="200">
+    <span>Y</span>
+  </div>
+  <div class="holes" id="planList"></div>
+</div>
+
+<div id="viewDay" style="display:none">
+  <div class="brief">当日はここだけ見ればOK。戦略タブで書いたメモが各ホールに出るよ</div>
+  <div class="holes" id="dayList"></div>
+</div>
+
+<div class="totalbar" id="totalbar" style="display:none">
+  <div>
+    <div class="rt-label">TOTAL <span id="rtCourse"></span></div>
+    <div class="rt-score" id="rtScore">–</div>
+  </div>
+  <button class="btn-reset" id="resetBtn">リセット</button>
+</div>
+
+<nav>
+  <button class="nav-btn active" data-view="Plan">📝 事前戦略</button>
+  <button class="nav-btn" data-view="Day">⛳ 当日ノート</button>
+</nav>
+
+<script>
+// ============================================================
+// PGM公式コースガイドのデータ（Whiteティー・HDCP）
+// HDCPは1が最難、18が最易
+// ============================================================
+const COURSES={
+ sOut:{
+  name:'南OUT', start:1,
+  eyebrow:'South Out ・ Par 36 ・ White 3017Y',
+  brief:'南コースは<b>距離短め・正確性勝負</b>。「飛ばすホール」と「置きにいくホール」を先に決めておくのがテーマ。難所は<b>HDCP1の5番</b>と<b>HDCP3の1番</b>。ここを無事に通過できれば良いスコアが見える。',
+  holes:[
+   {par:5,w:480,h:3,advice:'いきなりHDCP3の難しいスタートPAR5。緊張で力むところに難所が来る構成だから、ドライバーが不安なら3Wや5Wで置きにいっていい。3打目を得意距離（100Y前後）に残す逆算で。目標ボギーで十分。'},
+   {par:4,w:355,h:7,advice:'HDCP7、やや難しめの標準ミドル。ティーショットが普通に出れば2打目はミドルアイアン。序盤なのでグリーンを狙いすぎず、センター狙いで2パットのパー〜ボギーを淡々と。'},
+   {par:3,w:135,h:11,advice:'⚑ 手前に大きなバンカーがあるショート。135Yジャストの番手だと捕まる。1番手上げてグリーン奥目でOK、手前だけは絶対避ける。番手選びだけで結果が決まるホール。'},
+   {par:4,w:360,h:13,advice:'HDCP13で南OUTでは易しめの部類。3番で乱れていてもここで立て直せる。ティーショットは曲げないこと最優先、フェアウェイキープならボギー以内は堅い。'},
+   {par:4,w:396,h:1,advice:'⚑ HDCP1、南OUT最難ホールにして名物。396Yの最長ミドルは「パー4.5」だと思って設計しよう。2オンを狙わず、2打目は花道方面へ運んで3打目勝負。ボギーで御の字、ダボでも引きずらない。'},
+   {par:3,w:176,h:5,advice:'HDCP5と難しめの長いショート。176YはロングアイアンかUTの距離。無理にグリーンを狙わず、手前から転がして乗せるイメージでOK。大叩きだけ避ける。'},
+   {par:5,w:481,h:9,advice:'1番とほぼ同じ距離のロングだけどHDCP9とこちらの方が易しい。体も温まっている頃だから伸び伸び打っていい。3打目に得意距離を残す組み立ては1番と同じ。パー狙いのチャンス。'},
+   {par:4,w:349,h:15,advice:'HDCP15の短めミドル。ここと9番は南OUTのご褒美ゾーン。ティーショット次第では2打目ショートアイアンでパーオンが現実的。流れを作りたい。'},
+   {par:4,w:285,h:17,advice:'HDCP17・285Yの最短ミドル、今日一番のバーディーチャンス。ドライバーだと残りが中途半端になるかも。UTやアイアンで刻んで得意距離を残す方が結果的に寄る。気持ちよく前半を締めよう。'},
+  ]
+ },
+ sIn:{
+  name:'南IN', start:10,
+  eyebrow:'South In ・ Par 36 ・ White 3102Y',
+  brief:'南INはWhite合計<b>3102Y</b>で南OUTより約85Y長め。いきなり<b>HDCP2の10番</b>から始まるのが最大の注意点。逆に終盤17番（HDCP18）・18番（名物ロング）はチャンスなので、<b>前半我慢・後半勝負</b>の9ホール。',
+  holes:[
+   {par:4,w:410,h:2,advice:'⚑ HDCP2、南INの最難関がいきなり初っ端。410Yのロングミドルは南5番と同じく「パー4.5」設計で。昼休憩明けの1打目は体が固まっているから、素振り多めに。ボギーで上出来、ダボでも計画通り。'},
+   {par:3,w:164,h:16,advice:'HDCP16と数字上は易しいショート。10番で叩いてもここで取り返せる。164YはミドルアイアンかUT、グリーンセンター狙いで堅実に。'},
+   {par:4,w:380,h:8,advice:'HDCP8のしっかりしたミドル。380Yはパーオンを欲張る距離じゃない。2打目はグリーン手前の花道へ運んで、アプローチ勝負のボギーオン設計が堅い。'},
+   {par:4,w:386,h:4,advice:'⚑ HDCP4、12番に続く我慢のロングミドル。ここが南INの中盤の山場。考え方は12番と同じでボギーオン基準。この2ホールを+2以内で抜けられたら大成功。'},
+   {par:5,w:487,h:6,advice:'HDCP6のPAR5。距離は標準的なロングだから、3打目に得意距離を残す逆算で普通に組み立てればOK。13番までの我慢区間が終わった開放感で力まないことだけ注意。'},
+   {par:4,w:360,h:10,advice:'HDCP10、ちょうど真ん中の難易度の標準ミドル。ここから終盤のチャンスゾーンに入る入口。フェアウェイキープでパーオンも狙える。'},
+   {par:3,w:148,h:14,advice:'148Yの打ちやすい距離のショート。ショートアイアンで気持ちよく狙っていい。ピンポジション次第ではバーディーも。'},
+   {par:4,w:302,h:18,advice:'HDCP18、今日18ホールで一番易しいホール。302Yの短いミドルはバーディーチャンス。南9番と同じく、刻んで得意距離を残す作戦が有効。ここは獲りにいこう。'},
+   {par:5,w:465,h:12,advice:'名物の締めくくりPAR5。465Yと短めのロングだから、2打でグリーン近くまで運べれば最後のチャンス。景色も楽しみつつ、気持ちよくホールアウトしよう。'},
+  ]
+ }
+};
+
+// ============ storage ============
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const saveLS=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let store=load('hcc_minami_v2',null);
+if(!store){
+  // 旧バージョンからの引き継ぎ
+  const old=load('hcc_minami',null);
+  store={
+    drv: old?old.drv : (load('hcc_sout_drv',null)||''),
+    sOut:{memos:old?old.sOut.memos:(load('hcc_sout_memo',null)||Array(9).fill('')),
+          targets:old?old.sOut.targets:(load('hcc_sout_target',null)||Array(9).fill(null)),
+          scores:old?old.sOut.scores:(load('hcc_sout_score',null)||Array(9).fill(null))},
+    sIn:{memos:old?old.sIn.memos:Array(9).fill(''),
+         targets:old?old.sIn.targets:Array(9).fill(null),
+         scores:old?old.sIn.scores:Array(9).fill(null)}
+  };
+}
+const persist=()=>saveLS('hcc_minami_v2',store);
+persist();
+
+let cur='sOut', view='Plan';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ============ header ============
+function renderSub(){
+  const C=COURSES[cur], t=store[cur].targets;
+  const set=t.filter(x=>x!=null);
+  const el=document.getElementById('subLine');
+  if(set.length===0){el.textContent='各ホールで目標を選ぶと、目標合計がここに出るよ';return;}
+  const total=t.reduce((a,x,i)=>x!=null?a+C.holes[i].par+x:a,0);
+  const parSum=t.reduce((a,x,i)=>x!=null?a+C.holes[i].par:a,0);
+  el.textContent=`${C.name} 目標合計：${total}（+${total-parSum}）${set.length<9?` ※${set.length}/9H設定済み`:''}`;
+}
+
+// ============ plan ============
+function renderPlan(){
+  const C=COURSES[cur];
+  document.getElementById('briefBox').innerHTML=C.brief;
+  document.getElementById('headEyebrow').textContent=C.eyebrow;
+  const list=document.getElementById('planList');
+  list.innerHTML='';
+  C.holes.forEach((h,i)=>{
+    const no=C.start+i;
+    const m=store[cur].memos[i], tgt=store[cur].targets[i];
+    const card=document.createElement('div');
+    card.className='hole-card';
+    const remain=(store.drv&&h.par>=4)?`ティー後 残り約 ${h.w-store.drv}Y`:'';
+    const advHtml=h.advice.startsWith('⚑')?'<span class="fl">⚑</span>'+esc(h.advice.slice(1)):esc(h.advice);
+    card.innerHTML=`
+      <div class="hole-top">
+        <div class="hole-no">${no}<small>HOLE</small></div>
+        <div class="hole-mid">
+          <div class="par-row">
+            <span class="par-badge">PAR ${h.par}</span>
+            <span class="yards"><span class="tee-dot"></span>${h.w}Y</span>
+            <span class="hdcp ${h.h<=4?'hard':''}">HDCP ${h.h}</span>
+          </div>
+          ${remain?`<div class="remain">${remain}</div>`:''}
+        </div>
+      </div>
+      <div class="advice"><div class="a-title">STRATEGY</div>${advHtml}</div>
+      <div class="target-row">
+        <span class="target-label">目標</span>
+        ${[['Par',0],['Bogey',1],['+2',2]].map(([lb,v])=>
+          `<button class="tchip ${tgt===v?'sel':''}" data-i="${i}" data-v="${v}">${lb}</button>`).join('')}
+      </div>
+      <textarea class="memo" data-i="${i}" placeholder="自分メモ（例：3Wでいく、右注意 など）">${esc(m)}</textarea>`;
+    card.querySelectorAll('.tchip').forEach(b=>{
+      b.onclick=()=>{
+        const idx=+b.dataset.i,v=+b.dataset.v;
+        store[cur].targets[idx]=store[cur].targets[idx]===v?null:v;
+        persist(); renderPlan();
+      };
+    });
+    card.querySelector('.memo').addEventListener('input',e=>{
+      store[cur].memos[i]=e.target.value; persist();
+    });
+    list.appendChild(card);
+  });
+  renderSub();
+}
+document.getElementById('drvInput').addEventListener('input',e=>{
+  store.drv=e.target.value?parseInt(e.target.value):'';
+  persist(); renderPlan();
+});
+document.getElementById('drvInput').value=store.drv;
+
+// ============ day ============
+function renderDay(){
+  const C=COURSES[cur];
+  const list=document.getElementById('dayList');
+  list.innerHTML='';
+  C.holes.forEach((h,i)=>{
+    const no=C.start+i;
+    const sc=store[cur].scores[i], m=store[cur].memos[i];
+    const tgt=store[cur].targets[i]!=null?h.par+store[cur].targets[i]:null;
+    const card=document.createElement('div');
+    card.className='hole-card';
+    card.innerHTML=`
+      <div class="hole-top">
+        <div class="hole-no">${no}<small>HOLE</small></div>
+        <div class="hole-mid">
+          <div class="par-row">
+            <span class="par-badge">PAR ${h.par}</span>
+            <span class="yards"><span class="tee-dot"></span>${h.w}Y</span>
+            <span class="hdcp ${h.h<=4?'hard':''}">HDCP ${h.h}</span>
+          </div>
+          ${tgt?`<div class="vs-target">目標 ${tgt}${sc!=null?(sc<=tgt?' ✅達成':' ▲オーバー'):''}</div>`:''}
+        </div>
+        <div class="hole-score">${sc??''}</div>
+      </div>
+      ${m?`<div class="day-memo-view">${esc(m)}</div>`:''}
+      <div class="score-btns">
+        ${[-1,0,1,2,3].map(d=>{
+          const s=h.par+d;
+          const label=d===-1?'−1':d===0?'Par':'+'+d;
+          const sel=sc===s;
+          const cls=sel?(d===-1?'sel birdie':d>=2?'sel over2':'sel'):'';
+          return `<button class="sbtn ${cls}" data-i="${i}" data-s="${s}">${label}</button>`;
+        }).join('')}
+      </div>`;
+    card.querySelectorAll('.sbtn').forEach(b=>{
+      b.onclick=()=>{
+        const idx=+b.dataset.i, s=+b.dataset.s;
+        store[cur].scores[idx]=store[cur].scores[idx]===s?null:s;
+        persist(); renderDay();
+      };
+    });
+    list.appendChild(card);
+  });
+  // 合計（両コースにスコアがあれば18H合計も表示）
+  const sum=cid=>{
+    const hs=COURSES[cid].holes, ss=store[cid].scores;
+    const played=ss.map((s,i)=>s!=null?{s,p:hs[i].par}:null).filter(Boolean);
+    return {n:played.length,
+            total:played.reduce((a,x)=>a+x.s,0),
+            par:played.reduce((a,x)=>a+x.p,0)};
+  };
+  const c=sum(cur), a=sum('sOut'), b=sum('sIn');
+  const all={n:a.n+b.n, total:a.total+b.total, par:a.par+b.par};
+  const el=document.getElementById('rtScore');
+  document.getElementById('rtCourse').textContent=COURSES[cur].name;
+  if(c.n===0){el.textContent='–';}
+  else{
+    const d=c.total-c.par;
+    let txt=c.total+`<span>(${d===0?'E':d>0?'+'+d:d}) ${c.n}/9H</span>`;
+    if(all.n>c.n){
+      const ad=all.total-all.par;
+      txt+=`<span> ／ 18H計 ${all.total} (${ad===0?'E':ad>0?'+'+ad:ad})</span>`;
+    }
+    el.innerHTML=txt;
+  }
+}
+document.getElementById('resetBtn').onclick=()=>{
+  if(confirm(`${COURSES[cur].name}の当日スコアをリセットする？（戦略メモは消えないよ）`)){
+    store[cur].scores=Array(9).fill(null); persist(); renderDay();
+  }
+};
+
+// ============ tabs & nav ============
+document.querySelectorAll('.course-tab').forEach(b=>{
+  b.onclick=()=>{
+    cur=b.dataset.c;
+    document.querySelectorAll('.course-tab').forEach(x=>x.classList.toggle('active',x===b));
+    view==='Plan'?renderPlan():renderDay();
+  };
+});
+document.querySelectorAll('.nav-btn').forEach(b=>{
+  b.onclick=()=>{
+    view=b.dataset.view;
+    document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));
+    document.getElementById('viewPlan').style.display=view==='Plan'?'block':'none';
+    document.getElementById('viewDay').style.display=view==='Day'?'block':'none';
+    document.getElementById('totalbar').style.display=view==='Day'?'flex':'none';
+    view==='Plan'?renderPlan():renderDay();
+  };
+});
+renderPlan();
+</script>
+</body>
+</html>
